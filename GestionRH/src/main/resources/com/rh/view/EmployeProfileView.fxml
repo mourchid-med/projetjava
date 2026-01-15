@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.Circle?>
+
+<AnchorPane fx:id="rootPane" prefHeight="650.0" prefWidth="950.0" style="-fx-background-color: #f0f4f8;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rh.controller.EmployeProfileController">
+    <children>
+        <VBox spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding><Insets bottom="25.0" left="25.0" right="25.0" top="25.0" /></padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Button onAction="#handleRetourEmployes" style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 15;" text="← Retour à la liste" />
+                        <Button onAction="#handleExportPDF" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 15;" text="📄 GÉNÉRER FICHE PDF" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="FICHE INDIVIDUELLE DE L'EMPLOYÉ" textFill="#1a2a6c">
+                            <font><Font name="System Bold" size="22.0" /></font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <HBox spacing="25.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox fx:id="leftProfileCard" alignment="TOP_CENTER" prefWidth="320.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);">
+                            <padding><Insets bottom="25" left="25" right="25" top="25" /></padding>
+                            <children>
+                                <StackPane>
+                                    <children>
+                                        <Circle fill="WHITE" radius="82.0" stroke="#3498db" strokeWidth="3.0" />
+                                        <ImageView fx:id="imgEmploye" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true">
+                                            <clip><Circle centerX="75.0" centerY="75.0" radius="75.0" /></clip>
+                                        </ImageView>
+                                    </children>
+                                </StackPane>
+                                <Label fx:id="lblNomComplet" text="NOM Prénom" textAlignment="CENTER" textFill="#2c3e50" wrapText="true"><font><Font name="System Bold" size="24.0" /></font></Label>
+                                <Separator prefWidth="200.0" />
+                                <VBox spacing="15.0" alignment="CENTER_LEFT">
+                                    <Label fx:id="lblService" style="-fx-font-weight: bold; -fx-font-size: 15;" text="📂 Service : --" textFill="#3498db" />
+                                    <Label fx:id="lblEmail" style="-fx-font-size: 13;" text="✉ email@exemple.com" textFill="#7f8c8d" />
+                                    <Label fx:id="lblTelephone" style="-fx-font-size: 13;" text="📞 +212 --" textFill="#7f8c8d" />
+                                    <Label fx:id="lblDateNaissance" style="-fx-font-size: 13;" text="📅 Né le --" textFill="#7f8c8d" />
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="20.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox spacing="20.0">
+                                    <children>
+                                        <VBox fx:id="cardProjets" alignment="CENTER" prefHeight="130.0" prefWidth="250.0" style="-fx-background-color: linear-gradient(to bottom right, #3498db, #2980b9); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 10, 0, 0, 5);">
+                                            <Label text="PROJETS ACTIFS" textFill="WHITE"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                            <Label fx:id="lblNbProjetsActuels" text="0" textFill="WHITE"><font><Font name="System Bold" size="46.0" /></font></Label>
+                                        </VBox>
+                                        <VBox fx:id="cardPerformance" alignment="CENTER" prefHeight="130.0" prefWidth="280.0" style="-fx-background-color: linear-gradient(to bottom right, #2ecc71, #27ae60); -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 10, 0, 0, 5);">
+                                            <Label text="PERFORMANCE GLOBALE" textFill="WHITE"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                            <Label fx:id="lblScore" text="0%" textFill="WHITE"><font><Font name="System Bold" size="46.0" /></font></Label>
+                                            <Label fx:id="lblDiscipline" style="-fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 10; -fx-padding: 3 10;" text="DISCIPLINE : VIERGE" textFill="WHITE"><font><Font name="System Bold Italic" size="11.0" /></font></Label>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-padding: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);" VBox.vgrow="ALWAYS">
+                                    <Label style="-fx-font-weight: bold; -fx-font-size: 18;" text="Historique des projets affectés" textFill="#1a2a6c" />
+                                    <TableView fx:id="tableProjetsAffectes" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: transparent;">
+                                        <columns>
+                                            <TableColumn fx:id="colNomProjet" prefWidth="300.0" text="Nom du Projet" />
+                                            <TableColumn fx:id="colDateDebutProjet" prefWidth="180.0" text="Date d'Affectation" />
+                                        </columns>
+                                        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                                    </TableView>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

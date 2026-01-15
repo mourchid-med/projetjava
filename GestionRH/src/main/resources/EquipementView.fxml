@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1000.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rh.controller.EquipementController">
+    <children>
+        <SplitPane dividerPositions="0.28" prefHeight="550.0" prefWidth="900.0" style="-fx-background-color: transparent;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <items>
+                <VBox spacing="20.0" styleClass="sidebar">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="30.0" />
+                    </padding>
+                    <children>
+                        <VBox alignment="CENTER_LEFT" spacing="5.0">
+                            <children>
+                                <Label styleClass="title-label" text="INVENTAIRE RH" textFill="WHITE">
+                                    <font>
+                                        <Font name="System Bold" size="24.0" />
+                                    </font>
+                                </Label>
+                                <Label text="Gestion du parc matériel" textFill="#bdc3c7">
+                                    <font>
+                                        <Font size="13.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <Separator opacity="0.3" prefWidth="200.0" />
+
+                        <VBox spacing="12.0">
+                            <children>
+                                <Label styleClass="field-label" text="Informations Matériel" textFill="#ecf0f1" />
+                                <TextField fx:id="txtNom" prefHeight="45.0" promptText="Ex: MacBook Pro" styleClass="modern-field" />
+                                <ComboBox fx:id="comboType" prefHeight="45.0" prefWidth="Infinity" promptText="Catégorie" styleClass="modern-field" />
+                                <ComboBox fx:id="comboEtat" prefHeight="45.0" prefWidth="Infinity" promptText="État actuel" styleClass="modern-field" />
+                            </children>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS" /> <VBox spacing="12.0">
+                        <children>
+                            <Button fx:id="btnAdd" maxWidth="Infinity" onAction="#handleAddEquipement" prefHeight="45.0" styleClass="btn-add" text="AJOUTER" />
+                            <Button fx:id="btnUpdate" maxWidth="Infinity" onAction="#handleUpdateEquipement" prefHeight="45.0" styleClass="btn-update" text="MODIFIER" />
+                            <Button fx:id="btnDelete" maxWidth="Infinity" onAction="#handleDeleteEquipement" prefHeight="45.0" styleClass="btn-delete" text="SUPPRIMER" />
+
+                            <Separator opacity="0.2" prefWidth="200.0">
+                                <VBox.margin>
+                                    <Insets bottom="5.0" top="5.0" />
+                                </VBox.margin>
+                            </Separator>
+
+                            <Button maxWidth="Infinity" onAction="#handleExportPDF" prefHeight="45.0" styleClass="login-button" text="EXPORTER PDF" />
+                            <Button maxWidth="Infinity" onAction="#handleRetourHome" prefHeight="35.0" style="-fx-background-color: transparent; -fx-border-color: #7f8c8d; -fx-border-radius: 5; -fx-text-fill: white;" text="RETOUR" />
+                        </children>
+                    </VBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="15.0" style="-fx-background-color: #f4f7f6;">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                            <padding>
+                                <Insets left="15.0" right="15.0" />
+                            </padding>
+                            <children>
+                                <Label text="RECHERCHE :" textFill="#34495e">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <TextField fx:id="txtRecherche" prefHeight="35.0" prefWidth="400.0" promptText="Filtrer par nom ou catégorie..." style="-fx-background-color: #f1f2f6; -fx-background-radius: 20;" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <TableView fx:id="tableEquipements" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colId" maxWidth="80.0" minWidth="60.0" prefWidth="60.0" text="ID" />
+                                <TableColumn fx:id="colNom" prefWidth="250.0" text="Nom du matériel" />
+                                <TableColumn fx:id="colType" prefWidth="180.0" text="Catégorie" />
+                                <TableColumn fx:id="colEtat" prefWidth="180.0" text="État" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                    </children>
+                </VBox>
+            </items>
+        </SplitPane>
+    </children>
+</AnchorPane>

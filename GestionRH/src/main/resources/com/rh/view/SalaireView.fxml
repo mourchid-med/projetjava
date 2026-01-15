@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rh.controller.SalaireController">
+    <children>
+        <SplitPane dividerPositions="0.32" prefHeight="650.0" prefWidth="1000.0" style="-fx-background-color: transparent; -fx-padding: 0;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <items>
+                <VBox spacing="20.0" style="-fx-background-color: linear-gradient(to bottom right, #1E293B, #0F172A);">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="30.0" />
+                    </padding>
+                    <children>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label text="PAIE &amp; RÉMUNÉRATION" textFill="WHITE">
+                                    <font><Font name="System Bold" size="20.0" /></font>
+                                </Label>
+                                <Label text="Analyse des salaires et primes" textFill="#94A3B8" />
+                            </children>
+                        </VBox>
+
+                        <Separator opacity="0.2" />
+
+                        <VBox spacing="15.0">
+                            <children>
+                                <VBox spacing="8.0">
+                                    <Label text="Sélectionner l'Employé" textFill="#F8FAFC" style="-fx-font-weight: bold;" />
+                                    <ComboBox fx:id="comboEmployes" prefHeight="40.0" prefWidth="Infinity" promptText="Choisir un employé"
+                                              style="-fx-background-radius: 8; -fx-background-color: white;" />
+                                </VBox>
+
+                                <VBox spacing="8.0">
+                                    <Label text="Salaire de Base (€)" textFill="#F8FAFC" style="-fx-font-weight: bold;" />
+                                    <TextField fx:id="txtSalaireBase" prefHeight="45.0" promptText="Ex: 2500.00"
+                                               style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 8; -fx-text-fill: white; -fx-prompt-text-fill: #64748B;" />
+                                </VBox>
+
+                                <VBox spacing="8.0">
+                                    <Label text="Prime de Performance" textFill="#F8FAFC" style="-fx-font-weight: bold;" />
+                                    <TextField fx:id="txtPrime" editable="false" prefHeight="45.0"
+                                               style="-fx-background-color: rgba(16, 185, 129, 0.15); -fx-border-color: #10B981; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #34D399; -fx-font-weight: bold;" text="0.00" />
+                                    <Label text="* Basée sur discipline + projets" textFill="#64748B">
+                                        <font><Font name="System Italic" size="10.0" /></font>
+                                    </Label>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS" />
+
+                        <VBox spacing="10.0">
+                            <children>
+                                <Button maxWidth="Infinity" onAction="#onAddSalaireClick" prefHeight="50.0" text="ENREGISTRER LA PAIE"
+                                        style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" />
+
+                                <HBox spacing="10.0">
+                                    <children>
+                                        <Button onAction="#onUpdateClick" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="40.0" text="MODIFIER"
+                                                style="-fx-background-color: #3B82F6; -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand;" />
+                                        <Button onAction="#onDeleteClick" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefHeight="40.0" text="SUPPRIMER"
+                                                style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand;" />
+                                    </children>
+                                </HBox>
+
+                                <Button maxWidth="Infinity" onAction="#handleRetourHome" prefHeight="35.0" text="RETOUR ACCUEIL"
+                                        style="-fx-background-color: transparent; -fx-border-color: #64748B; -fx-border-radius: 8; -fx-text-fill: #94A3B8; -fx-cursor: hand;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="20.0" style="-fx-background-color: #F8FAFC;">
+                    <padding>
+                        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                    </padding>
+                    <children>
+                        <VBox spacing="15.0" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 8);">
+                            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                            <children>
+                                <Label text="HISTORIQUE DES RÉMUNÉRATIONS" textFill="#1E293B">
+                                    <font><Font name="System Bold" size="15.0" /></font>
+                                </Label>
+                                <TableView fx:id="tableSalaires" style="-fx-background-color: transparent; -fx-border-color: #E2E8F0; -fx-border-radius: 10; -fx-background-radius: 10;" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colIdSal" maxWidth="50.0" text="ID" />
+                                        <TableColumn fx:id="colNomEmp" prefWidth="200.0" text="EMPLOYÉ" />
+                                        <TableColumn fx:id="colBase" prefWidth="120.0" text="BASE (€)" />
+                                        <TableColumn fx:id="colPrime" prefWidth="120.0" text="PRIME (€)" />
+                                        <TableColumn fx:id="colTotal" prefWidth="150.0" text="TOTAL BRUT" />
+                                    </columns>
+                                    <columnResizePolicy>
+                                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                    </columnResizePolicy>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </items>
+        </SplitPane>
+    </children>
+</AnchorPane>

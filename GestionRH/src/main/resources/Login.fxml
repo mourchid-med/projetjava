@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+
+<StackPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rh.controller.LoginController">
+    <children>
+        <Region style="-fx-background-color: linear-gradient(to top right, #0f2027, #203a43, #2c5364);" />
+
+        <Circle fill="#4ca1af15" radius="100.0" StackPane.alignment="TOP_LEFT">
+            <StackPane.margin><Insets left="-30" top="-30"/></StackPane.margin>
+        </Circle>
+
+        <VBox fx:id="loginCard" alignment="CENTER" maxWidth="325.0" maxHeight="430.0" spacing="20.0"
+              style="-fx-background-color: rgba(255, 255, 255, 0.95);
+                     -fx-background-radius: 20;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 25, 0, 0, 10);">
+
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+
+            <children>
+                <VBox alignment="CENTER" spacing="5.0">
+                    <children>
+                        <Label text="PORTAIL RH" textFill="#1a2a6c">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <Label text="Espace Administration" textFill="#7f8c8d">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <VBox spacing="12.0" alignment="CENTER">
+                    <children>
+                        <TextField fx:id="txtUsername" prefHeight="40.0" promptText="Identifiant"
+                                   style="-fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-alignment: center;" />
+
+                        <PasswordField fx:id="txtPassword" prefHeight="40.0" promptText="Mot de passe"
+                                       style="-fx-background-color: #ffffff; -fx-border-color: #dcdde1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-alignment: center;" />
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="18.0">
+                    <children>
+                        <Button fx:id="btnLogin" mnemonicParsing="false" onAction="#handleLogin" prefHeight="45.0" prefWidth="Infinity"
+                                text="SE CONNECTER"
+                                style="-fx-background-color: linear-gradient(to right, #1a2a6c, #2c5364);
+                                       -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 25; -fx-cursor: hand;" />
+
+                        <Label text="« Le seul moyen de faire du bon travail est d'aimer ce que vous faites. »"
+                               textFill="#4b5563" wrapText="true" textAlignment="CENTER">
+                            <font>
+                                <Font name="System Italic" size="13.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</StackPane>
